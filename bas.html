@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xosh keldińiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2e026d, #15162c);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .welcome-container {
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* 1. Yozuvning sekin paydo bo'lishi va suzishi */
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: float 3s ease-in-out infinite, fadeIn 2s;
+        }
+
+        /* 2. Matnning yozilish effekti */
+        p {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            border-right: 3px solid #00dbde;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            margin: 0 auto 40px;
+            animation: typing 3.5s steps(30, end) forwards, blink 0.8s infinite;
+        }
+
+        /* 3. Tugmacha effekti */
+        .btn {
+            position: relative;
+            padding: 15px 40px;
+            font-size: 20px;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            border: 2px solid #00dbde;
+            border-radius: 10px;
+            transition: 0.5s;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #00dbde;
+            color: #15162c;
+            box-shadow: 0 0 20px #00dbde, 0 0 60px #00dbde;
+        }
+
+        /* Animatsiyalar */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            from { border-color: transparent; }
+            to { border-color: #00dbde; }
+        }
+
+        /* Orqa fondagi harakatlanuvchi sharlar */
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="welcome-container">
+        <h1>Salem!</h1>
+        <p>IT tarawi boyinsha</p>
+        <a href="index.html" class="btn" target="_blank">Baslaw</a>
+    </div>
+
+    <ul class="circles">
+        <li style="left: 25%; width: 80px; height: 80px; animation-delay: 0s;"></li>
+        <li style="left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s;"></li>
+        <li style="left: 70%; width: 20px; height: 20px; animation-delay: 4s;"></li>
+        <li style="left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s;"></li>
+        <li style="left: 65%; width: 20px; height: 20px; animation-delay: 0s;"></li>
+    </ul>
+
+
+</body>
+</html>
